@@ -12,6 +12,9 @@ import cx from 'classnames';
 import {formatTimestamp} from '@givewp/src/Admin/utils';
 import Header from '@givewp/src/Admin/components/Header';
 
+/**
+ * @since 4.5.0
+ */
 type DonorNote = {
     id: number;
     donorId: number;
@@ -21,6 +24,9 @@ type DonorNote = {
     };
 }
 
+/**
+ * @since 4.5.0
+ */
 type NoteState = {
     isAddingNote: boolean;
     isSavingNote: boolean;
@@ -29,10 +35,23 @@ type NoteState = {
 }
 
 /**
+ * @since 4.6.0
+ */
+export function DonorNotes({donorId}: {donorId: number}) {
+    return <PrivateNotes endpoint={`/givewp/v3/donors/${donorId}/notes`} />
+}
+
+/**
+ * @since 4.6.0
+ */
+export function DonationNotes({donationId}: {donationId: number}) {
+    return <PrivateNotes endpoint={`/givewp/v3/donations/${donationId}/notes`} />
+}
+
+/**
  * @since 4.4.0
  */
-export default function PrivateNotes({donorId}: {donorId: number}) {
-    const endpoint = `/givewp/v3/donors/${donorId}/notes`;
+function PrivateNotes({endpoint}: {endpoint: string}) {
     const [state, setNoteState] = useState<NoteState>({
         isAddingNote: false,
         isSavingNote: false,
@@ -75,7 +94,7 @@ export default function PrivateNotes({donorId}: {donorId: number}) {
     };
 
     const deleteNote = (id: number) => {
-        apiFetch({path: `/givewp/v3/donors/${donorId}/notes/${id}`, method: 'DELETE', data: {id}})
+        apiFetch({path: `${endpoint}/${id}`, method: 'DELETE', data: {id}})
             .then(async (response) => {
                 await mutate(response);
                 dispatch.addSnackbarNotice({
@@ -86,7 +105,7 @@ export default function PrivateNotes({donorId}: {donorId: number}) {
     };
 
     const editNote = (id: number, content: string) => {
-        apiFetch({path: `/givewp/v3/donors/${donorId}/notes/${id}`, method: 'PATCH', data: {content}})
+        apiFetch({path: `${endpoint}/${id}`, method: 'PATCH', data: {content}})
             .then(async (response) => {
                 await mutate(response);
                 dispatch.addSnackbarNotice({
@@ -306,6 +325,9 @@ const Note = ({note, onDelete, onEdit}) => {
 };
 
 
+/**
+ * @since 4.5.0
+ */
 function ConfirmationDialog({
     isOpen,
     title,

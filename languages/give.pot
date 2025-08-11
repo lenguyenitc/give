@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Give - Donation Plugin plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Give - Donation Plugin 4.4.0\n"
+"Project-Id-Version: Give - Donation Plugin 4.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/givewp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-06-18T14:55:33+00:00\n"
+"POT-Creation-Date: 2025-07-29T22:51:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: give\n"
@@ -89,6 +89,8 @@ msgstr ""
 #: blocks/donor-wall/class-give-donor-wall.php:168
 #: includes/admin/shortcodes/shortcode-give-donor-wall.php:106
 #: includes/donors/class-give-donor-wall.php:218
+#: src/Campaigns/Shortcodes/CampaignDonationsShortcode.php:69
+#: src/Campaigns/Shortcodes/CampaignDonorsShortcode.php:71
 #: build/adminBlocks.js:1
 msgid "Load more"
 msgstr ""
@@ -103,6 +105,7 @@ msgstr ""
 #: includes/admin/class-give-html-elements.php:385
 #: includes/api/class-give-api.php:1002
 #: includes/class-give-cli-commands.php:470
+#: build/donationDetails.js:7
 msgid "No donors found."
 msgstr ""
 
@@ -130,8 +133,8 @@ msgstr ""
 #: includes/forms/widget.php:172
 #: includes/gateways/stripe/includes/give-stripe-scripts.php:54
 #: includes/shortcodes.php:658
-#: src/Campaigns/Blocks/CampaignForm/CampaignFormShortcode.php:71
 #: src/Campaigns/Blocks/CampaignForm/render.php:26
+#: src/Campaigns/Shortcodes/CampaignFormShortcode.php:71
 #: src/Form/Template.php:241
 #: src/Form/Template.php:252
 #: src/Form/Template/Options.php:60
@@ -166,6 +169,7 @@ msgstr ""
 #: includes/gateways/stripe/includes/give-stripe-scripts.php:45
 #: src/Campaigns/Blocks/CampaignDonations/resources/views/render.php:13
 #: src/Campaigns/Blocks/DonateButton/render.php:24
+#: src/Campaigns/Shortcodes/CampaignDonationsShortcode.php:66
 #: templates/shortcode-form-grid.php:222
 #: build/campaignBlocksLandingPage.js:1
 #: build/donationFormApp.js:2
@@ -173,11 +177,11 @@ msgstr ""
 msgid "Donate"
 msgstr ""
 
-#: give.php:467
+#: give.php:469
 msgid "The Visual Form Builder Beta plugin is no longer needed, since the form builder is included in your current version of GiveWP. To prevent conflicts, the Beta plugin has been deactivated and can be safely deleted."
 msgstr ""
 
-#: give.php:494
+#: give.php:496
 #, php-format
 msgid "<strong>Attention:</strong> GiveWP 2.5.0+ requires the latest version of the Recurring Donations add-on to process payments properly with Stripe. Please update to the latest version add-on to resolve compatibility issues. If your license is active, you should see the update available in WordPress. Otherwise, you can access the latest version by <a href=\"%1$s\" target=\"_blank\">logging into your account</a> and visiting <a href=\"%1$s\" target=\"_blank\">your downloads</a> page on the GiveWP website."
 msgstr ""
@@ -444,7 +448,7 @@ msgstr ""
 
 #: includes/admin/admin-actions.php:663
 #: src/DonationForms/V2/DonationFormsAdminPage.php:285
-#: src/Donors/DonorsAdminPage.php:78
+#: src/Donors/DonorsAdminPage.php:77
 #: src/Subscriptions/SubscriptionsAdminPage.php:111
 msgid "Switch to New View"
 msgstr ""
@@ -475,6 +479,7 @@ msgstr ""
 #: src/Email/Notifications/DonationProcessingReceipt.php:27
 #: templates/history-donations.php:70
 #: templates/shortcode-receipt.php:47
+#: build/donationDetails.js:7
 #: build/donorEntity.js:1
 msgid "Donor"
 msgstr ""
@@ -582,8 +587,8 @@ msgstr ""
 #: src/API/Endpoints/Reports/Income.php:98
 #: src/API/Endpoints/Reports/IncomeBreakdown.php:83
 #: src/DonationForms/ViewModels/DonationFormViewModel.php:188
+#: src/Donors/DonorsAdminPage.php:23
 #: src/Donors/DonorsAdminPage.php:24
-#: src/Donors/DonorsAdminPage.php:25
 #: build/assets/dist/js/give-admin-donors.js:4
 msgid "Donors"
 msgstr ""
@@ -825,6 +830,7 @@ msgid "Select a Donor"
 msgstr ""
 
 #: includes/admin/class-give-html-elements.php:379
+#: build/donationDetails.js:7
 msgid "No donor attached"
 msgstr ""
 
@@ -955,6 +961,7 @@ msgstr ""
 #: includes/post-types.php:274
 #: build/assets/dist/js/donor-dashboards-app.js:1
 #: build/campaignBlocksLandingPage.js:1
+#: build/donationDetails.js:7
 msgid "Form"
 msgstr ""
 
@@ -984,7 +991,7 @@ msgstr ""
 
 #: includes/admin/donors/class-donor-table.php:297
 #: includes/admin/forms/dashboard-columns.php:35
-#: includes/admin/import-functions.php:439
+#: includes/admin/import-functions.php:440
 #: includes/admin/reports/class-donor-reports-table.php:218
 #: includes/admin/tools/export/export-functions.php:153
 #: includes/admin/tools/views/html-admin-page-system-info.php:1001
@@ -1000,12 +1007,13 @@ msgstr ""
 #: includes/admin/donors/donors.php:814
 #: includes/admin/emails/class-email-notification-table.php:68
 #: includes/admin/emails/class-email-setting-field.php:326
-#: includes/admin/import-functions.php:475
+#: includes/admin/import-functions.php:476
 #: includes/admin/reports/class-donor-reports-table.php:219
 #: includes/admin/tools/export/export-functions.php:154
 #: src/Exports/DonorsExport.php:182
 #: templates/shortcode-register.php:39
 #: build/assets/dist/js/give-admin-event-tickets-details.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderApp.js:13
 #: build/formBuilderRegistrars.js:1
@@ -1029,12 +1037,11 @@ msgstr ""
 #: src/Campaigns/ListTable/Columns/DonationsCountColumn.php:29
 #: src/DonationForms/V2/ListTable/Columns/DonationCountColumn.php:38
 #: src/DonationForms/ViewModels/DonationFormViewModel.php:192
-#: src/Donations/DonationsAdminPage.php:51
-#: src/Donations/DonationsAdminPage.php:52
+#: src/Donations/DonationsAdminPage.php:29
+#: src/Donations/DonationsAdminPage.php:30
 #: src/Donors/ListTable/Columns/DonationCountColumn.php:37
 #: build/assets/dist/js/donor-dashboards-app.js:1
 #: build/assets/dist/js/give-admin-donations.js:4
-#: build/donorEntity.js:1
 msgid "Donations"
 msgstr ""
 
@@ -1083,6 +1090,7 @@ msgstr ""
 #: build/assets/dist/js/give-admin-event-tickets.js:4
 #: build/assets/dist/js/give-admin-subscriptions.js:4
 #: build/campaignDetails.js:10
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Delete"
 msgstr ""
@@ -1096,14 +1104,14 @@ msgid "Are you sure you want to delete the selected donor(s)?"
 msgstr ""
 
 #: includes/admin/donors/class-donor-table.php:600
-#: includes/admin/donors/donors.php:1167
+#: includes/admin/donors/donors.php:1168
 msgid "Delete all associated donations and records?"
 msgstr ""
 
 #: includes/admin/donors/class-donor-table.php:610
 #: includes/admin/donors/donors.php:535
 #: includes/admin/donors/donors.php:774
-#: includes/admin/donors/donors.php:1192
+#: includes/admin/donors/donors.php:1193
 #: includes/admin/payments/view-payment-details.php:730
 #: includes/class-give-scripts.php:252
 #: includes/class-give-scripts.php:303
@@ -1119,6 +1127,7 @@ msgstr ""
 #: build/assets/dist/js/orphaned-forms-list-table.js:1
 #: build/campaignDetails.js:10
 #: build/campaignListTable.js:4
+#: build/donationDetails.js:7
 #: build/donationFormRegistrars.js:1
 #: build/donorDetails.js:7
 #: build/formBuilderApp.js:13
@@ -1315,7 +1324,7 @@ msgid "Donor Notes"
 msgstr ""
 
 #: includes/admin/donors/donor-functions.php:77
-#: includes/admin/donors/donors.php:1189
+#: includes/admin/donors/donors.php:1190
 #: build/donorDetails.js:7
 msgid "Delete Donor"
 msgstr ""
@@ -1332,6 +1341,7 @@ msgstr ""
 #: build/assets/dist/js/give-admin-subscriptions.js:4
 #: build/campaignDetails.js:10
 #: build/campaignListTable.js:4
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Edit"
 msgstr ""
@@ -1352,7 +1362,7 @@ msgid "Edit Donor: %1$s %2$s"
 msgstr ""
 
 #: includes/admin/donors/donors.php:368
-#: includes/admin/import-functions.php:542
+#: includes/admin/import-functions.php:548
 #: includes/forms/template.php:790
 #: src/DonationForms/Actions/ConvertDonationFormBlocksToFieldsApi.php:308
 #: build/adminBlocks.js:1
@@ -1366,7 +1376,7 @@ msgid "Title"
 msgstr ""
 
 #: includes/admin/donors/donors.php:385
-#: includes/admin/import-functions.php:438
+#: includes/admin/import-functions.php:439
 #: includes/admin/tools/export/give-export-donations-exporter.php:184
 #: includes/admin/tools/import/class-give-import-donations.php:501
 #: includes/forms/template.php:821
@@ -1378,7 +1388,7 @@ msgid "First Name"
 msgstr ""
 
 #: includes/admin/donors/donors.php:394
-#: includes/admin/import-functions.php:444
+#: includes/admin/import-functions.php:445
 #: includes/admin/tools/export/give-export-donations-exporter.php:187
 #: includes/forms/template.php:849
 #: includes/forms/template.php:868
@@ -1470,6 +1480,7 @@ msgstr ""
 
 #: includes/admin/donors/donors.php:674
 #: includes/admin/payments/view-payment-details.php:806
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Select a country"
 msgstr ""
@@ -1506,12 +1517,13 @@ msgstr ""
 
 #: includes/admin/donors/donors.php:773
 #: build/assets/dist/js/admin.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Save"
 msgstr ""
 
 #: includes/admin/donors/donors.php:809
-#: includes/admin/settings/class-settings-email.php:352
+#: includes/admin/settings/class-settings-email.php:353
 msgid "Donor Emails"
 msgstr ""
 
@@ -1537,7 +1549,7 @@ msgid "Make Primary"
 msgstr ""
 
 #: includes/admin/donors/donors.php:869
-#: includes/admin/import-functions.php:476
+#: includes/admin/import-functions.php:477
 #: includes/admin/tools/export/give-export-donations-exporter.php:190
 #: includes/admin/tools/import/class-give-import-donations.php:491
 #: includes/forms/template.php:966
@@ -1586,23 +1598,26 @@ msgstr ""
 #: includes/admin/donors/donors.php:904
 #: includes/admin/forms/class-metabox-form-data.php:275
 #: includes/admin/forms/dashboard-columns.php:38
-#: includes/admin/import-functions.php:413
+#: includes/admin/import-functions.php:414
 #: includes/admin/payments/class-payments-table.php:419
 #: src/Donations/ListTable/Columns/AmountColumn.php:35
 #: src/Subscriptions/ListTable/Columns/AmountColumn.php:35
 #: templates/history-donations.php:71
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 msgid "Amount"
 msgstr ""
 
 #: includes/admin/donors/donors.php:905
 #: includes/admin/forms/dashboard-columns.php:43
-#: includes/admin/import-functions.php:426
+#: includes/admin/import-functions.php:427
 #: includes/admin/payments/class-payments-table.php:418
 #: includes/admin/payments/view-payment-details.php:195
 #: includes/admin/tools/export/class-export-earnings.php:68
 #: includes/admin/tools/export/class-export.php:82
 #: src/API/Endpoints/Reports/IncomeBreakdown.php:82
+#: src/API/REST/V3/Routes/Donations/DonationController.php:928
+#: src/API/REST/V3/Routes/Donations/DonationController.php:949
 #: src/Campaigns/ListTable/Columns/DateColumn.php:28
 #: src/DonationForms/V2/ListTable/Columns/DateCreatedColumn.php:37
 #: templates/history-donations.php:69
@@ -1612,7 +1627,7 @@ msgid "Date"
 msgstr ""
 
 #: includes/admin/donors/donors.php:906
-#: includes/admin/import-functions.php:480
+#: includes/admin/import-functions.php:481
 #: includes/admin/payments/class-payments-table.php:417
 #: src/Campaigns/ListTable/Columns/StatusColumn.php:26
 #: src/DonationForms/V2/ListTable/Columns/StatusColumn.php:36
@@ -1622,6 +1637,7 @@ msgstr ""
 #: build/assets/dist/js/donor-dashboards-app.js:1
 #: build/assets/dist/js/give-log-list-table-app.js:1
 #: build/assets/dist/js/give-migrations-list-table-app.js:1
+#: build/donationDetails.js:7
 msgid "Status"
 msgstr ""
 
@@ -1660,16 +1676,16 @@ msgstr ""
 msgid "No completed donations found."
 msgstr ""
 
-#: includes/admin/donors/donors.php:1056
-#: includes/admin/import-functions.php:488
+#: includes/admin/donors/donors.php:1057
+#: includes/admin/import-functions.php:494
 msgid "Notes"
 msgstr ""
 
-#: includes/admin/donors/donors.php:1095
+#: includes/admin/donors/donors.php:1096
 msgid "No donor notes found."
 msgstr ""
 
-#: includes/admin/donors/donors.php:1152
+#: includes/admin/donors/donors.php:1153
 #: build/donorDetails.js:7
 msgid "Are you sure you want to delete this donor?"
 msgstr ""
@@ -1896,47 +1912,47 @@ msgid "Customize"
 msgstr ""
 
 #: includes/admin/emails/class-email-notifications.php:138
-#: includes/admin/settings/class-settings-email.php:207
+#: includes/admin/settings/class-settings-email.php:208
 #: build/formBuilderApp.js:13
 msgid "Email Template"
 msgstr ""
 
 #: includes/admin/emails/class-email-notifications.php:139
-#: includes/admin/settings/class-settings-email.php:208
+#: includes/admin/settings/class-settings-email.php:209
 msgid "Choose your template from the available registered template types."
 msgstr ""
 
 #: includes/admin/emails/class-email-notifications.php:146
-#: includes/admin/settings/class-settings-email.php:214
+#: includes/admin/settings/class-settings-email.php:215
 msgid "Logo"
 msgstr ""
 
 #: includes/admin/emails/class-email-notifications.php:147
-#: includes/admin/settings/class-settings-email.php:215
+#: includes/admin/settings/class-settings-email.php:216
 #: build/formBuilderApp.js:13
 msgid "Upload or choose a logo to be displayed at the top of the donation receipt emails. Displayed on HTML emails only."
 msgstr ""
 
 #: includes/admin/emails/class-email-notifications.php:152
-#: includes/admin/settings/class-settings-email.php:220
+#: includes/admin/settings/class-settings-email.php:221
 #: build/formBuilderApp.js:13
 msgid "From Name"
 msgstr ""
 
 #: includes/admin/emails/class-email-notifications.php:153
-#: includes/admin/settings/class-settings-email.php:221
+#: includes/admin/settings/class-settings-email.php:222
 #: build/formBuilderApp.js:13
 msgid "The name which appears in the \"From\" field in all GiveWP donation emails."
 msgstr ""
 
 #: includes/admin/emails/class-email-notifications.php:159
-#: includes/admin/settings/class-settings-email.php:227
+#: includes/admin/settings/class-settings-email.php:228
 #: build/formBuilderApp.js:13
 msgid "From Email"
 msgstr ""
 
 #: includes/admin/emails/class-email-notifications.php:160
-#: includes/admin/settings/class-settings-email.php:228
+#: includes/admin/settings/class-settings-email.php:229
 #: build/formBuilderApp.js:13
 msgid "Email address from which all GiveWP emails are sent from. This will act as the \"from\" and \"reply-to\" email address."
 msgstr ""
@@ -1994,8 +2010,9 @@ msgstr ""
 #: src/Form/Template/Options.php:170
 #: src/Form/Template/Options.php:194
 #: src/PaymentGateways/Gateways/PayPalStandard/PayPalStandard.php:240
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:186
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:259
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:187
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:219
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:274
 #: src/Settings/Security/Actions/RegisterSettings.php:56
 #: src/Tracking/AdminSettings.php:47
 #: src/Views/Form/Templates/Classic/optionConfig.php:57
@@ -2062,8 +2079,9 @@ msgstr ""
 #: src/Form/Template/Options.php:171
 #: src/Form/Template/Options.php:195
 #: src/PaymentGateways/Gateways/PayPalStandard/PayPalStandard.php:241
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:187
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:260
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:188
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:220
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:275
 #: src/Settings/Security/Actions/RegisterSettings.php:57
 #: src/Tracking/AdminSettings.php:48
 #: src/Views/Form/Templates/Classic/optionConfig.php:58
@@ -2364,7 +2382,7 @@ msgid "Donation Limits: "
 msgstr ""
 
 #: includes/admin/forms/class-metabox-form-data.php:203
-#: includes/admin/import-functions.php:558
+#: includes/admin/import-functions.php:564
 msgid "Custom Amount Text"
 msgstr ""
 
@@ -2378,7 +2396,7 @@ msgstr ""
 
 #: includes/admin/forms/class-metabox-form-data.php:222
 #: includes/admin/forms/class-metabox-form-data.php:289
-#: includes/admin/import-functions.php:554
+#: includes/admin/import-functions.php:560
 msgid "Donation Level"
 msgstr ""
 
@@ -2567,7 +2585,7 @@ msgid "Do you want to display the total amount raised based on your monetary goa
 msgstr ""
 
 #: includes/admin/forms/class-metabox-form-data.php:473
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:165
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:166
 msgid "Amount Raised"
 msgstr ""
 
@@ -2578,7 +2596,7 @@ msgstr ""
 #: includes/admin/forms/class-metabox-form-data.php:475
 #: includes/admin/shortcodes/shortcode-give-donation-grid.php:66
 #: includes/admin/tools/export/pdf-reports.php:113
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:171
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:172
 #: build/adminBlocks.js:1
 #: build/campaignBlocks.js:1
 #: build/formBuilderRegistrars.js:1
@@ -2586,7 +2604,7 @@ msgid "Number of Donations"
 msgstr ""
 
 #: includes/admin/forms/class-metabox-form-data.php:476
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:176
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:177
 #: build/campaignBlocks.js:1
 msgid "Number of Donors"
 msgstr ""
@@ -2877,14 +2895,15 @@ msgstr ""
 msgid "Do not import"
 msgstr ""
 
-#: includes/admin/import-functions.php:410
+#: includes/admin/import-functions.php:411
 #: includes/admin/tools/export/give-export-donations-exporter.php:175
 #: includes/admin/tools/export/give-export-donations-functions.php:257
+#: src/API/REST/V3/Routes/Donations/DonationController.php:797
 #: templates/shortcode-receipt.php:100
 msgid "Donation ID"
 msgstr ""
 
-#: includes/admin/import-functions.php:412
+#: includes/admin/import-functions.php:413
 #: includes/admin/shortcodes/shortcode-give-donor-wall.php:56
 #: includes/admin/tools/import/class-give-import-donations.php:511
 #: src/FormBuilder/Actions/GenerateDefaultDonationFormBlockCollection.php:68
@@ -2896,7 +2915,7 @@ msgstr ""
 msgid "Donation Amount"
 msgstr ""
 
-#: includes/admin/import-functions.php:414
+#: includes/admin/import-functions.php:415
 #: includes/admin/tools/export/give-export-donations-exporter.php:210
 #: includes/admin/tools/export/give-export-donations-functions.php:279
 #: src/DonationSummary/resources/views/summary.php:109
@@ -2907,78 +2926,79 @@ msgstr ""
 msgid "Donation Total"
 msgstr ""
 
-#: includes/admin/import-functions.php:415
+#: includes/admin/import-functions.php:416
+#: build/donationDetails.js:7
 msgid "Total"
 msgstr ""
 
-#: includes/admin/import-functions.php:418
+#: includes/admin/import-functions.php:419
 msgid "Donation Currencies"
 msgstr ""
 
-#: includes/admin/import-functions.php:419
+#: includes/admin/import-functions.php:420
 msgid "Currencies"
 msgstr ""
 
-#: includes/admin/import-functions.php:420
+#: includes/admin/import-functions.php:421
 msgid "Currencies Code"
 msgstr ""
 
-#: includes/admin/import-functions.php:421
+#: includes/admin/import-functions.php:422
 #: includes/admin/tools/export/give-export-donations-exporter.php:213
 #: includes/admin/tools/export/give-export-donations-functions.php:287
 #: includes/admin/tools/views/html-admin-page-system-info.php:623
 msgid "Currency Code"
 msgstr ""
 
-#: includes/admin/import-functions.php:422
+#: includes/admin/import-functions.php:423
 msgid "Code"
 msgstr ""
 
-#: includes/admin/import-functions.php:425
+#: includes/admin/import-functions.php:426
 #: includes/admin/tools/export/give-export-donations-exporter.php:240
 #: includes/admin/tools/export/give-export-donations-functions.php:311
 msgid "Donation Date"
 msgstr ""
 
-#: includes/admin/import-functions.php:429
+#: includes/admin/import-functions.php:430
 #: includes/admin/tools/export/give-export-donations-exporter.php:243
 #: includes/admin/tools/export/give-export-donations-functions.php:319
 msgid "Donation Time"
 msgstr ""
 
-#: includes/admin/import-functions.php:430
+#: includes/admin/import-functions.php:431
 msgid "Time"
 msgstr ""
 
-#: includes/admin/import-functions.php:433
-#: includes/admin/import-functions.php:545
+#: includes/admin/import-functions.php:434
+#: includes/admin/import-functions.php:551
 #: includes/admin/tools/export/give-export-donations-exporter.php:181
 msgid "Title Prefix"
 msgstr ""
 
-#: includes/admin/import-functions.php:434
-#: includes/admin/import-functions.php:546
+#: includes/admin/import-functions.php:435
+#: includes/admin/import-functions.php:552
 #: build/assets/dist/js/donor-dashboards-app.js:1
 msgid "Prefix"
 msgstr ""
 
-#: includes/admin/import-functions.php:437
+#: includes/admin/import-functions.php:438
 msgid "Donor First Name"
 msgstr ""
 
-#: includes/admin/import-functions.php:440
+#: includes/admin/import-functions.php:441
 msgid "First"
 msgstr ""
 
-#: includes/admin/import-functions.php:443
+#: includes/admin/import-functions.php:444
 msgid "Donor Last Name"
 msgstr ""
 
-#: includes/admin/import-functions.php:445
+#: includes/admin/import-functions.php:446
 msgid "Last"
 msgstr ""
 
-#: includes/admin/import-functions.php:448
+#: includes/admin/import-functions.php:449
 #: includes/admin/tools/export/give-export-donations-exporter.php:193
 #: includes/admin/tools/export/give-export-donations-functions.php:464
 #: includes/forms/template.php:929
@@ -2992,30 +3012,32 @@ msgstr ""
 msgid "Company Name"
 msgstr ""
 
-#: includes/admin/import-functions.php:449
+#: includes/admin/import-functions.php:450
 msgid "Donor Company Name"
 msgstr ""
 
-#: includes/admin/import-functions.php:450
+#: includes/admin/import-functions.php:451
 msgid "Donor Company"
 msgstr ""
 
-#: includes/admin/import-functions.php:451
+#: includes/admin/import-functions.php:452
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 #: build/formBuilderRegistrars.js:1
 msgid "Company"
 msgstr ""
 
-#: includes/admin/import-functions.php:454
+#: includes/admin/import-functions.php:455
 #: includes/admin/tools/export/give-export-donations-exporter.php:196
 #: includes/forms/template.php:1283
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderRegistrars.js:1
 msgid "Address 1"
 msgstr ""
 
-#: includes/admin/import-functions.php:455
+#: includes/admin/import-functions.php:456
 #: includes/admin/tools/export/class-batch-export-donors.php:187
 #: includes/admin/tools/export/export-functions.php:155
 #: src/Exports/DonorsExport.php:189
@@ -3023,18 +3045,19 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: includes/admin/import-functions.php:457
+#: includes/admin/import-functions.php:458
 #: includes/admin/tools/export/class-batch-export-donors.php:188
 #: includes/admin/tools/export/give-export-donations-exporter.php:197
 #: includes/forms/template.php:1306
 #: src/Exports/DonorsExport.php:190
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderRegistrars.js:1
 msgid "Address 2"
 msgstr ""
 
-#: includes/admin/import-functions.php:458
+#: includes/admin/import-functions.php:459
 #: includes/admin/tools/export/class-batch-export-donors.php:189
 #: includes/admin/tools/export/give-export-donations-exporter.php:198
 #: includes/forms/template.php:1327
@@ -3044,12 +3067,13 @@ msgstr ""
 #: src/FormMigration/Concerns/Blocks/BlockFactory.php:92
 #: src/Framework/FieldsAPI/BillingAddress.php:66
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderRegistrars.js:1
 msgid "City"
 msgstr ""
 
-#: includes/admin/import-functions.php:460
+#: includes/admin/import-functions.php:461
 #: includes/admin/settings/class-settings-general.php:312
 #: includes/admin/tools/export/class-batch-export-donors.php:190
 #: includes/admin/tools/export/give-export-donations-exporter.php:199
@@ -3060,12 +3084,13 @@ msgstr ""
 #: includes/forms/template.php:1349
 #: src/Exports/DonorsExport.php:192
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 #: build/donationFormRegistrars.js:1
 #: build/donorDetails.js:7
 msgid "State"
 msgstr ""
 
-#: includes/admin/import-functions.php:461
+#: includes/admin/import-functions.php:462
 #: includes/country-functions.php:568
 #: includes/country-functions.php:579
 #: includes/country-functions.php:596
@@ -3078,21 +3103,21 @@ msgstr ""
 msgid "Province"
 msgstr ""
 
-#: includes/admin/import-functions.php:462
+#: includes/admin/import-functions.php:463
 #: includes/country-functions.php:652
 #: includes/country-functions.php:663
 #: includes/country-functions.php:815
 msgid "County"
 msgstr ""
 
-#: includes/admin/import-functions.php:463
+#: includes/admin/import-functions.php:464
 #: includes/country-functions.php:591
 #: includes/country-functions.php:647
 #: includes/country-functions.php:724
 msgid "Region"
 msgstr ""
 
-#: includes/admin/import-functions.php:465
+#: includes/admin/import-functions.php:466
 #: includes/admin/tools/export/class-batch-export-donors.php:192
 #: includes/admin/tools/export/give-export-donations-exporter.php:201
 #: includes/forms/template.php:1258
@@ -3101,16 +3126,17 @@ msgstr ""
 #: src/Framework/FieldsAPI/BillingAddress.php:54
 #: build/assets/dist/js/admin-onboarding-wizard.js:1
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderRegistrars.js:1
 msgid "Country"
 msgstr ""
 
-#: includes/admin/import-functions.php:467
+#: includes/admin/import-functions.php:468
 msgid "Zip Code"
 msgstr ""
 
-#: includes/admin/import-functions.php:468
+#: includes/admin/import-functions.php:469
 #: includes/admin/tools/export/class-batch-export-donors.php:191
 #: includes/admin/tools/export/give-export-donations-exporter.php:200
 #: src/Exports/DonorsExport.php:193
@@ -3119,30 +3145,30 @@ msgstr ""
 msgid "Zip"
 msgstr ""
 
-#: includes/admin/import-functions.php:469
+#: includes/admin/import-functions.php:470
 msgid "zipcode"
 msgstr ""
 
-#: includes/admin/import-functions.php:470
+#: includes/admin/import-functions.php:471
 msgid "Postal Code"
 msgstr ""
 
-#: includes/admin/import-functions.php:471
+#: includes/admin/import-functions.php:472
 msgid "Postal"
 msgstr ""
 
-#: includes/admin/import-functions.php:474
+#: includes/admin/import-functions.php:475
 msgid "Donor Email"
 msgstr ""
 
-#: includes/admin/import-functions.php:479
+#: includes/admin/import-functions.php:480
 #: includes/admin/tools/export/give-export-donations-exporter.php:219
 #: includes/admin/tools/export/give-export-donations-functions.php:303
 #: templates/shortcode-receipt.php:94
 msgid "Donation Status"
 msgstr ""
 
-#: includes/admin/import-functions.php:483
+#: includes/admin/import-functions.php:484
 #: src/Framework/Receipts/Actions/GenerateConfirmationPageReceipt.php:139
 #: src/Receipt/DonationReceipt.php:125
 #: templates/history-donations.php:73
@@ -3151,59 +3177,73 @@ msgstr ""
 msgid "Payment Method"
 msgstr ""
 
-#: includes/admin/import-functions.php:484
+#: includes/admin/import-functions.php:485
 msgid "Method"
 msgstr ""
 
-#: includes/admin/import-functions.php:485
+#: includes/admin/import-functions.php:486
 #: includes/admin/tools/export/give-export-donations-exporter.php:222
 #: includes/admin/tools/export/give-export-donations-functions.php:327
 msgid "Payment Gateway"
 msgstr ""
 
-#: includes/admin/import-functions.php:486
+#: includes/admin/import-functions.php:487
 #: includes/admin/reports/class-gateways-reports-table.php:143
 #: includes/admin/settings/class-settings-gateways.php:489
 #: src/Donations/ListTable/Columns/GatewayColumn.php:37
+#: build/donationDetails.js:7
 msgid "Gateway"
 msgstr ""
 
 #: includes/admin/import-functions.php:490
+msgid "Transaction ID"
+msgstr ""
+
+#: includes/admin/import-functions.php:491
+msgid "Gateway Transaction ID"
+msgstr ""
+
+#: includes/admin/import-functions.php:492
+msgid "Transaction Identifier"
+msgstr ""
+
+#: includes/admin/import-functions.php:496
 #: includes/admin/tools/export/give-export-donations-exporter.php:225
 #: includes/admin/tools/export/give-export-donations-functions.php:335
 msgid "Payment Mode"
 msgstr ""
 
-#: includes/admin/import-functions.php:491
+#: includes/admin/import-functions.php:497
 msgid "Mode"
 msgstr ""
 
-#: includes/admin/import-functions.php:492
+#: includes/admin/import-functions.php:498
 #: includes/admin/settings/class-settings-gateways.php:114
 #: includes/admin/tools/views/html-admin-page-system-info.php:618
 msgid "Test Mode"
 msgstr ""
 
-#: includes/admin/import-functions.php:494
+#: includes/admin/import-functions.php:500
 #: includes/admin/tools/export/give-export-donations-exporter.php:252
 #: includes/admin/tools/export/give-export-donations-functions.php:512
 msgid "Donor IP Address"
 msgstr ""
 
-#: includes/admin/import-functions.php:495
+#: includes/admin/import-functions.php:501
 #: includes/admin/tools/import/class-give-import-donations.php:571
 msgid "Import as Meta"
 msgstr ""
 
-#: includes/admin/import-functions.php:516
+#: includes/admin/import-functions.php:522
 #: includes/admin/tools/export/give-export-donations-exporter.php:249
 #: includes/admin/tools/export/give-export-donations-functions.php:504
-#: src/API/REST/V3/Routes/Donors/DonorController.php:323
+#: src/API/REST/V3/Routes/Donations/DonationController.php:801
+#: src/API/REST/V3/Routes/Donors/DonorController.php:331
 #: build/adminBlocks.js:1
 msgid "Donor ID"
 msgstr ""
 
-#: includes/admin/import-functions.php:517
+#: includes/admin/import-functions.php:523
 #: includes/admin/tools/export/export-functions.php:156
 #: includes/admin/tools/export/give-export-donations-exporter.php:246
 #: includes/admin/tools/export/give-export-donations-functions.php:496
@@ -3211,12 +3251,12 @@ msgstr ""
 msgid "User ID"
 msgstr ""
 
-#: includes/admin/import-functions.php:539
+#: includes/admin/import-functions.php:545
 #: includes/admin/tools/export/give-export-donations-functions.php:388
 msgid "Donation Form Title"
 msgstr ""
 
-#: includes/admin/import-functions.php:540
+#: includes/admin/import-functions.php:546
 #: includes/admin/shortcodes/shortcode-give-form.php:27
 #: includes/admin/shortcodes/shortcode-give-form.php:28
 #: includes/post-types.php:71
@@ -3231,40 +3271,40 @@ msgstr ""
 msgid "Donation Form"
 msgstr ""
 
-#: includes/admin/import-functions.php:541
+#: includes/admin/import-functions.php:547
 #: includes/admin/shortcodes/shortcode-give-donation-grid.php:64
 #: includes/admin/tools/export/pdf-reports.php:100
 #: build/adminBlocks.js:1
 msgid "Form Name"
 msgstr ""
 
-#: includes/admin/import-functions.php:543
+#: includes/admin/import-functions.php:549
 #: includes/admin/tools/export/give-export-donations-exporter.php:231
 msgid "Form Title"
 msgstr ""
 
-#: includes/admin/import-functions.php:550
+#: includes/admin/import-functions.php:556
 #: includes/admin/tools/export/give-export-donations-functions.php:380
 msgid "Donation Form ID"
 msgstr ""
 
-#: includes/admin/import-functions.php:551
+#: includes/admin/import-functions.php:557
 #: includes/admin/tools/export/give-export-donations-exporter.php:228
 #: build/adminBlocks.js:1
 #: build/formBuilderApp.js:13
 msgid "Form ID"
 msgstr ""
 
-#: includes/admin/import-functions.php:555
+#: includes/admin/import-functions.php:561
 msgid "Level"
 msgstr ""
 
-#: includes/admin/import-functions.php:556
+#: includes/admin/import-functions.php:562
 #: includes/admin/tools/export/give-export-donations-exporter.php:237
 msgid "Level Title"
 msgstr ""
 
-#: includes/admin/import-functions.php:1103
+#: includes/admin/import-functions.php:1115
 #, php-format
 msgid "This donation was imported by %s"
 msgstr ""
@@ -3318,10 +3358,10 @@ msgstr ""
 
 #: includes/admin/payments/class-payments-table.php:315
 #: src/API/Endpoints/Reports/PaymentStatuses.php:85
-#: src/Donations/ValueObjects/DonationStatus.php:58
+#: src/Donations/ValueObjects/DonationStatus.php:63
 #: src/Onboarding/Setup/templates/index.html.php:61
 #: src/Onboarding/Setup/templates/index.html.php:94
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:56
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:64
 msgid "Completed"
 msgstr ""
 
@@ -3330,10 +3370,10 @@ msgstr ""
 #: src/API/Endpoints/Reports/PaymentStatuses.php:90
 #: src/Campaigns/ListTable/Columns/StatusColumn.php:50
 #: src/DonationForms/V2/ValueObjects/DonationFormStatus.php:40
-#: src/Donations/ValueObjects/DonationStatus.php:56
+#: src/Donations/ValueObjects/DonationStatus.php:61
 #: src/MigrationLog/MigrationLogStatus.php:38
 #: src/MigrationLog/MigrationLogStatus.php:41
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:53
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:61
 #: build/assets/dist/js/give-admin-donation-forms.js:4
 #: build/assets/dist/js/give-migrations-list-table-app.js:1
 #: build/campaignDetails.js:10
@@ -3343,7 +3383,7 @@ msgstr ""
 #: includes/admin/payments/class-payments-table.php:323
 #: includes/payments/functions.php:607
 #: src/Campaigns/ListTable/Columns/StatusColumn.php:53
-#: src/Donations/ValueObjects/DonationStatus.php:57
+#: src/Donations/ValueObjects/DonationStatus.php:62
 msgid "Processing"
 msgstr ""
 
@@ -3351,8 +3391,8 @@ msgstr ""
 #: includes/payments/functions.php:602
 #: includes/post-types.php:345
 #: src/API/Endpoints/Reports/PaymentStatuses.php:95
-#: src/Donations/ValueObjects/DonationStatus.php:59
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:57
+#: src/Donations/ValueObjects/DonationStatus.php:64
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:65
 #: build/assets/dist/js/admin-reports.js:1
 msgid "Refunded"
 msgstr ""
@@ -3360,7 +3400,7 @@ msgstr ""
 #: includes/admin/payments/class-payments-table.php:331
 #: includes/payments/functions.php:608
 #: includes/post-types.php:367
-#: src/Donations/ValueObjects/DonationStatus.php:64
+#: src/Donations/ValueObjects/DonationStatus.php:69
 msgid "Revoked"
 msgstr ""
 
@@ -3370,9 +3410,9 @@ msgstr ""
 #: includes/post-types.php:356
 #: src/API/Endpoints/Reports/PaymentStatuses.php:110
 #: src/Campaigns/ListTable/Columns/StatusColumn.php:56
-#: src/Donations/ValueObjects/DonationStatus.php:60
+#: src/Donations/ValueObjects/DonationStatus.php:65
 #: src/MigrationLog/MigrationLogStatus.php:37
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:58
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:66
 #: src/Views/Form/Templates/Classic/resources/views/receipt.php:38
 msgid "Failed"
 msgstr ""
@@ -3381,8 +3421,8 @@ msgstr ""
 #: includes/payments/functions.php:604
 #: includes/post-types.php:378
 #: src/API/Endpoints/Reports/PaymentStatuses.php:105
-#: src/Donations/ValueObjects/DonationStatus.php:61
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:59
+#: src/Donations/ValueObjects/DonationStatus.php:66
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:67
 #: build/assets/dist/js/admin-reports.js:1
 msgid "Cancelled"
 msgstr ""
@@ -3391,8 +3431,8 @@ msgstr ""
 #: includes/payments/functions.php:605
 #: includes/post-types.php:389
 #: src/API/Endpoints/Reports/PaymentStatuses.php:100
-#: src/Donations/ValueObjects/DonationStatus.php:62
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:60
+#: src/Donations/ValueObjects/DonationStatus.php:67
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:68
 #: build/assets/dist/js/admin-reports.js:1
 msgid "Abandoned"
 msgstr ""
@@ -3404,9 +3444,10 @@ msgstr ""
 #: includes/admin/payments/class-payments-table.php:415
 #: src/API/Endpoints/Reports/TopDonors.php:46
 #: src/PaymentGateways/Gateways/PayPalStandard/PayPalStandard.php:225
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:235
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:250
 #: templates/shortcode-receipt.php:88
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationEntity.js:1
 msgid "Donation"
 msgid_plural "Donations"
 msgstr[0] ""
@@ -3415,7 +3456,7 @@ msgstr[1] ""
 #: includes/admin/payments/class-payments-table.php:416
 #: src/Campaigns/Actions/ReplaceGiveFormsCptLabels.php:17
 #: src/Donations/ListTable/Columns/CampaignColumn.php:34
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:213
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:214
 #: build/assets/dist/js/donor-dashboards-app.js:1
 #: build/campaignBlock.js:1
 #: build/campaignBlocks.js:1
@@ -3424,6 +3465,7 @@ msgstr[1] ""
 #: build/campaignEntity.js:1
 #: build/campaignFormBlock.js:1
 #: build/campaignGoalBlock.js:1
+#: build/donationDetails.js:7
 msgid "Campaign"
 msgstr ""
 
@@ -3467,6 +3509,7 @@ msgstr ""
 
 #: includes/admin/payments/class-payments-table.php:618
 #: includes/admin/payments/view-payment-details.php:273
+#: build/donationDetails.js:7
 msgid "Resend Receipt"
 msgstr ""
 
@@ -3589,9 +3632,10 @@ msgstr ""
 
 #: includes/admin/payments/view-payment-details.php:84
 #: includes/admin/tools/views/html-admin-page-system-info.php:673
-#: src/PaymentGateways/Gateways/TestGateway/TestGateway.php:44
-#: src/PaymentGateways/Gateways/TestGateway/TestGateway.php:71
+#: src/PaymentGateways/Gateways/TestGateway/TestGateway.php:48
+#: src/PaymentGateways/Gateways/TestGateway/TestGateway.php:75
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 msgid "Test Donation"
 msgstr ""
 
@@ -3695,6 +3739,7 @@ msgstr ""
 #: includes/admin/tools/views/html-admin-page-system-info.php:1020
 #: includes/class-give-cli-commands.php:138
 #: includes/forms/template.php:919
+#: build/donationDetails.js:7
 msgid "Yes"
 msgstr ""
 
@@ -3702,6 +3747,7 @@ msgstr ""
 #: includes/admin/tools/views/html-admin-page-system-info.php:1020
 #: includes/class-give-cli-commands.php:138
 #: includes/forms/template.php:902
+#: build/donationDetails.js:7
 msgid "No"
 msgstr ""
 
@@ -3782,6 +3828,7 @@ msgid "Donor Comment"
 msgstr ""
 
 #: includes/admin/payments/view-payment-details.php:970
+#: build/donationDetails.js:7
 msgid "Add a comment"
 msgstr ""
 
@@ -4011,8 +4058,8 @@ msgid "Last Year"
 msgstr ""
 
 #: includes/admin/reports/graphing.php:516
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:218
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:237
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:219
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:238
 #: build/adminBlocks.js:1
 msgid "Custom"
 msgstr ""
@@ -4431,88 +4478,89 @@ msgid "Access your SendWP account"
 msgstr ""
 
 #: includes/admin/settings/class-settings-email.php:60
-msgid "<em><strong>Note:</strong> Email sending is currently disabled. <a href=\""
+#, php-format
+msgid "<em><strong>Note:</strong> Email sending is currently disabled. <a href=\"%s\">Click here</a> to enable it.</em>"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:77
+#: includes/admin/settings/class-settings-email.php:78
 msgid "SendWP plugin activated."
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:81
+#: includes/admin/settings/class-settings-email.php:82
 msgid "Disconnect SendWP"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:93
+#: includes/admin/settings/class-settings-email.php:94
 msgid "GiveWP recommends SendWP to ensure quick and reliable delivery of all emails sent from your site, such as donation receipts, recurring donation renewal reminders, password resets, and more."
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:93
+#: includes/admin/settings/class-settings-email.php:94
 #, php-format
 msgid "%sLearn more%s"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:98
+#: includes/admin/settings/class-settings-email.php:99
 msgid "Connect with SendWP"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:234
+#: includes/admin/settings/class-settings-email.php:235
 msgid "SendWP"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:235
+#: includes/admin/settings/class-settings-email.php:236
 msgid "We recommend SendWP to ensure quick and reliable delivery of all emails sent from your store, such as donation receipts, recurring donation renewal reminders, password resets, and more."
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:239
+#: includes/admin/settings/class-settings-email.php:240
 msgid "Donation Notification Settings Docs Link"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:242
+#: includes/admin/settings/class-settings-email.php:243
 msgid "Donation Notification Settings"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:257
+#: includes/admin/settings/class-settings-email.php:258
 msgid "Email notifications sent from GiveWP for donor are listed below. Click on an email to configure it."
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:278
+#: includes/admin/settings/class-settings-email.php:279
 msgid "Email notifications sent from GiveWP for admin are listed below. Click on an email to configure it."
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:302
+#: includes/admin/settings/class-settings-email.php:303
 msgid "Admin Email Address"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:304
+#: includes/admin/settings/class-settings-email.php:305
 msgid "By default, the"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:304
+#: includes/admin/settings/class-settings-email.php:305
 msgid "tag will use your WordPress admin email. If you would like to customize this address you can do so in the field above."
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:310
+#: includes/admin/settings/class-settings-email.php:311
 msgid "Offline Mailing Address"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:312
+#: includes/admin/settings/class-settings-email.php:313
 msgid "Set the mailing address to where you would like your donors to send their offline donations. This will customize the"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:312
+#: includes/admin/settings/class-settings-email.php:313
 msgid "email tag for the Offline Donations payment gateway."
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:353
+#: includes/admin/settings/class-settings-email.php:354
 msgid "Admin Emails"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:354
+#: includes/admin/settings/class-settings-email.php:355
 #: build/formBuilderApp.js:13
 msgid "Email Settings"
 msgstr ""
 
-#: includes/admin/settings/class-settings-email.php:355
+#: includes/admin/settings/class-settings-email.php:356
 msgid "Contact Information"
 msgstr ""
 
@@ -4523,7 +4571,7 @@ msgstr ""
 
 #: includes/admin/settings/class-settings-gateways.php:68
 #: includes/gateways/stripe/includes/admin/class-give-stripe-admin-settings.php:197
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:250
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:265
 msgid "Collect Billing Details"
 msgstr ""
 
@@ -4620,6 +4668,7 @@ msgstr ""
 
 #: includes/admin/settings/class-settings-general.php:32
 #: includes/admin/settings/class-settings-general.php:568
+#: build/donationDetails.js:7
 #: build/formBuilderApp.js:13
 msgid "General"
 msgstr ""
@@ -5723,6 +5772,8 @@ msgid "System Info"
 msgstr ""
 
 #: includes/admin/tools/data/class-give-tools-delete-donations.php:156
+#: src/API/REST/V3/Routes/Donations/DonationController.php:706
+#: src/API/REST/V3/Routes/Donations/DonationController.php:722
 msgid "You do not have permission to delete donations."
 msgstr ""
 
@@ -7513,6 +7564,7 @@ msgstr ""
 #: includes/admin/views/html-admin-settings.php:180
 #: build/assets/dist/js/give-admin-event-tickets-details.js:1
 #: build/assets/dist/js/give-admin-event-tickets.js:4
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Save changes"
 msgstr ""
@@ -8022,6 +8074,7 @@ msgid "Are you sure you want to <strong>permanently</strong> delete this donatio
 msgstr ""
 
 #: includes/class-give-scripts.php:293
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Are you sure you want to delete this note?"
 msgstr ""
@@ -8035,6 +8088,7 @@ msgid "Are you sure you want to regenerate this API key?"
 msgstr ""
 
 #: includes/class-give-scripts.php:296
+#: build/donationDetails.js:7
 msgid "Are you sure you want to resend the donation receipt?"
 msgstr ""
 
@@ -8075,6 +8129,7 @@ msgstr ""
 #: build/campaignGridApp.js:1
 #: build/campaignGridBlock.js:1
 #: build/campaignListTable.js:4
+#: build/donationDetails.js:7
 #: build/donationFormBlock.js:1
 #: build/donorDetails.js:7
 msgid "Confirm"
@@ -13418,6 +13473,7 @@ msgid "Reset your password"
 msgstr ""
 
 #: includes/emails/class-give-email-tags.php:1514
+#: build/donationDetails.js:7
 msgid "Anonymous donation"
 msgstr ""
 
@@ -15691,13 +15747,215 @@ msgstr ""
 msgid "The $rel value should be a unique identifier, not a full URL."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donations/RegisterDonationRoutes.php:197
-#: src/API/REST/V3/Routes/Donors/DonorController.php:505
+#: src/API/REST/V3/Routes/Donations/DonationController.php:61
+msgid "Whether to embed related resources in the response. It can be true when we want to embed all available resources, or a string like \"givewp:donor\" when we wish to embed only a specific one."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:129
+msgid "Array of donation IDs to delete"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:263
+#: src/API/REST/V3/Routes/Donations/DonationController.php:286
+#: src/API/REST/V3/Routes/Donations/DonationController.php:338
+#: src/API/REST/V3/Routes/Donations/DonationController.php:422
+#: src/API/REST/V3/Routes/Donations/DonationController.php:466
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:96
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:157
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:185
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:212
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:251
+#: src/Donations/DonationsAdminPage.php:64
+msgid "Donation not found"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:344
+msgid "Refunds are not supported for this gateway"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:360
+#: build/donationDetails.js:7
+msgid "Failed to refund donation"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:435
+#: src/API/REST/V3/Routes/Donations/DonationController.php:479
+msgid "Failed to delete donation"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:443
+#: src/API/REST/V3/Routes/Donations/DonationController.php:487
+msgid "Failed to trash donation"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:659
+#: src/API/REST/V3/Routes/Donors/DonorController.php:532
 msgid "You do not have permission to include sensitive data."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donations/RegisterDonationRoutes.php:206
+#: src/API/REST/V3/Routes/Donations/DonationController.php:670
 msgid "You do not have permission to include anonymous donations."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:690
+msgid "You do not have permission to update donations."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:738
+msgid "You do not have permission to refund donations."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:805
+#: src/API/REST/V3/Routes/Donors/DonorController.php:341
+msgid "Donor first name"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:810
+#: src/API/REST/V3/Routes/Donors/DonorController.php:349
+msgid "Donor last name"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:815
+msgid "Donor honorific/prefix"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:820
+#: src/API/REST/V3/Routes/Donors/DonorController.php:357
+msgid "Donor email"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:825
+#: src/API/REST/V3/Routes/Donors/DonorController.php:370
+msgid "Donor phone"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:830
+#: src/API/REST/V3/Routes/Donors/DonorController.php:375
+msgid "Donor company"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:847
+#: build/donationDetails.js:7
+msgid "Donation amount"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:863
+msgid "Fee amount recovered"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:880
+msgid "Event tickets amount"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:884
+msgid "Donation status"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:889
+msgid "Payment gateway ID"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:894
+msgid "Donation mode (live or test)"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:899
+msgid "Whether the donation is anonymous"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:903
+msgid "Billing address"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:915
+msgid "Donor IP address (sensitive data)"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:920
+msgid "Purchase key (sensitive data)"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:933
+#: src/API/REST/V3/Routes/Donations/DonationController.php:954
+msgid "Timezone of the date"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:938
+#: src/API/REST/V3/Routes/Donations/DonationController.php:959
+msgid "Timezone type"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:941
+msgid "Donation creation date"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:962
+msgid "Donation last update date"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:968
+msgid "Custom fields (sensitive data)"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:974
+msgid "Field label"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationController.php:979
+msgid "Field value"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:42
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:370
+msgid "The ID of the donation this note belongs to."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:190
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:217
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:256
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:190
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:217
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:256
+msgid "Note not found"
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:365
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:365
+msgid "Unique identifier for the note."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:375
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:452
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:375
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:454
+msgid "The content of the note."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:382
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:460
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:381
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:462
+msgid "The type of the note."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:388
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:387
+msgid "The date the note was created."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:394
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:393
+msgid "The date the note was last updated."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:416
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:417
+msgid "HATEOAS links for the note."
+msgstr ""
+
+#: src/API/REST/V3/Routes/Donations/DonationNotesController.php:439
+#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:441
+msgid "The note ID."
 msgstr ""
 
 #: src/API/REST/V3/Routes/Donors/DonorController.php:58
@@ -15705,183 +15963,127 @@ msgstr ""
 msgid "The donor ID."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:64
+#: src/API/REST/V3/Routes/Donors/DonorController.php:66
 msgid "Whether to embed related resources in the response. It can be true when we want to embed all available resources, or a string like \"givewp:statistics\" when we wish to embed only a specific one."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:70
+#: src/API/REST/V3/Routes/Donors/DonorController.php:74
 msgid "The mode of donations to filter by \"live\" or \"test\" (it only gets applied when \"_embed\" is set)."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:77
+#: src/API/REST/V3/Routes/Donors/DonorController.php:83
 msgid "The ID of the campaign to filter donors by - zero or empty mean \"all campaigns\" (it only gets applied when \"_embed\" is set)."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:187
-#: src/API/REST/V3/Routes/Donors/DonorController.php:206
+#: src/API/REST/V3/Routes/Donors/DonorController.php:195
+#: src/API/REST/V3/Routes/Donors/DonorController.php:214
 #: src/API/REST/V3/Routes/Donors/DonorNotesController.php:96
 #: src/API/REST/V3/Routes/Donors/DonorNotesController.php:157
 #: src/API/REST/V3/Routes/Donors/DonorNotesController.php:185
 #: src/API/REST/V3/Routes/Donors/DonorNotesController.php:212
 #: src/API/REST/V3/Routes/Donors/DonorNotesController.php:251
 #: src/API/REST/V3/Routes/Donors/DonorStatisticsController.php:80
-#: src/Donors/DonorsAdminPage.php:44
+#: src/Donors/DonorsAdminPage.php:43
 msgid "Donor not found"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:280
+#: src/API/REST/V3/Routes/Donors/DonorController.php:288
 msgid "You do not have permission to update donors."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:327
+#: src/API/REST/V3/Routes/Donors/DonorController.php:336
 msgid "Donor prefix"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:331
-msgid "Donor first name"
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorController.php:334
+#: src/API/REST/V3/Routes/Donors/DonorController.php:344
 msgid "First name is required"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:338
-msgid "Donor last name"
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorController.php:341
+#: src/API/REST/V3/Routes/Donors/DonorController.php:352
 msgid "Last name is required"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:345
-msgid "Donor email"
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorController.php:350
+#: src/API/REST/V3/Routes/Donors/DonorController.php:362
 msgid "Donor additional emails"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:358
-msgid "Donor phone"
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorController.php:363
-msgid "Donor company"
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorController.php:367
+#: src/API/REST/V3/Routes/Donors/DonorController.php:380
 msgid "Donor avatar ID"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:369
+#: src/API/REST/V3/Routes/Donors/DonorController.php:382
 msgid "Invalid avatar ID"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:373
+#: src/API/REST/V3/Routes/Donors/DonorController.php:386
 #: build/donorDetails.js:7
 msgid "Donor addresses"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:376
+#: src/API/REST/V3/Routes/Donors/DonorController.php:389
 #: build/donorDetails.js:7
 msgid "Donor address"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:380
+#: src/API/REST/V3/Routes/Donors/DonorController.php:393
 msgid "Donor address line 1"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:384
+#: src/API/REST/V3/Routes/Donors/DonorController.php:398
 msgid "Donor address line 2"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:388
+#: src/API/REST/V3/Routes/Donors/DonorController.php:403
 msgid "Donor address city"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:392
+#: src/API/REST/V3/Routes/Donors/DonorController.php:408
 msgid "Donor address state"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:396
+#: src/API/REST/V3/Routes/Donors/DonorController.php:413
 msgid "Donor address country"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:400
+#: src/API/REST/V3/Routes/Donors/DonorController.php:418
 msgid "Donor address zip"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:426
+#: src/API/REST/V3/Routes/Donors/DonorController.php:445
 msgid "The field by which to sort the donors."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:440
+#: src/API/REST/V3/Routes/Donors/DonorController.php:459
 msgid "The direction of sorting: ascending (ASC) or descending (DESC)."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:446
+#: src/API/REST/V3/Routes/Donors/DonorController.php:465
 msgid "Whether to include only donors who have made donations."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:451
+#: src/API/REST/V3/Routes/Donors/DonorController.php:470
 msgid "The mode of donations to filter by \"live\" or \"test\" (it only gets applied when \"onlyWithDonations\" is set to true)."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:458
+#: src/API/REST/V3/Routes/Donors/DonorController.php:479
 msgid "The ID of the campaign to filter donors by - zero or empty mean \"all campaigns\" (it only gets applied when \"onlyWithDonations\" is set to true)."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:475
+#: src/API/REST/V3/Routes/Donors/DonorController.php:498
 msgid "Include or not include data that can be used to contact or locate the donors, such as phone number, email, billing address, etc. (require proper permissions)"
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:481
+#: src/API/REST/V3/Routes/Donors/DonorController.php:506
 msgid "Exclude, include, or redact data that can be used to identify the donors, such as ID, first name, last name, etc (require proper permissions)."
 msgstr ""
 
-#: src/API/REST/V3/Routes/Donors/DonorController.php:515
+#: src/API/REST/V3/Routes/Donors/DonorController.php:542
 msgid "You do not have permission to include anonymous donors."
 msgstr ""
 
 #: src/API/REST/V3/Routes/Donors/DonorNotesController.php:42
 #: src/API/REST/V3/Routes/Donors/DonorNotesController.php:370
 msgid "The ID of the donor this note belongs to."
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:190
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:217
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:256
-msgid "Note not found"
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:365
-msgid "Unique identifier for the note."
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:375
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:453
-msgid "The content of the note."
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:381
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:460
-msgid "The type of the note."
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:387
-msgid "The date the note was created."
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:393
-msgid "The date the note was last updated."
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:417
-msgid "HATEOAS links for the note."
-msgstr ""
-
-#: src/API/REST/V3/Routes/Donors/DonorNotesController.php:440
-msgid "The note ID."
 msgstr ""
 
 #: src/API/REST/V3/Routes/Donors/DonorStatisticsController.php:48
@@ -15992,6 +16194,7 @@ msgid "Recent Donors"
 msgstr ""
 
 #: src/Campaigns/Blocks/CampaignDonors/resources/views/render.php:15
+#: src/Campaigns/Shortcodes/CampaignDonorsShortcode.php:68
 msgid "Join the list"
 msgstr ""
 
@@ -16085,7 +16288,7 @@ msgid "Visit form reports page"
 msgstr ""
 
 #: src/Campaigns/ListTable/Columns/StatusColumn.php:38
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:54
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:62
 #: build/campaignDetails.js:10
 #: build/campaignListTable.js:4
 msgid "Active"
@@ -16324,7 +16527,9 @@ msgid "Private"
 msgstr ""
 
 #: src/DonationForms/V2/ValueObjects/DonationFormStatus.php:44
+#: src/Donations/ValueObjects/DonationStatus.php:71
 #: build/assets/dist/js/give-admin-donation-forms.js:4
+#: build/assets/dist/js/give-admin-donations.js:4
 #: build/campaignDetails.js:10
 msgid "Trash"
 msgstr ""
@@ -16348,13 +16553,10 @@ msgstr ""
 msgid "Counted"
 msgstr ""
 
-#: src/Donations/Controllers/DonationRequestController.php:29
-msgid "Donation not found"
-msgstr ""
-
-#: src/Donations/Controllers/DonationRequestController.php:161
-#: src/Donors/ViewModels/DonorViewModel.php:126
-msgid "anonymous"
+#: src/Donations/Actions/LoadDonationsListTableAssets.php:87
+#: src/Donors/Actions/LoadDonorsListTableAssets.php:83
+#: src/Subscriptions/SubscriptionsAdminPage.php:84
+msgid "Any"
 msgstr ""
 
 #: src/Donations/CustomFields/Views/DonationDetailsView.php:52
@@ -16364,18 +16566,16 @@ msgstr ""
 msgid "Custom Fields"
 msgstr ""
 
-#: src/Donations/DonationsAdminPage.php:140
-#: src/Donors/Actions/LoadDonorsListTableAssets.php:83
-#: src/Subscriptions/SubscriptionsAdminPage.php:84
-msgid "Any"
-msgstr ""
-
 #: src/Donations/Endpoints/DonationActions.php:84
 msgid "You don't have permission to edit Donations"
 msgstr ""
 
 #: src/Donations/Endpoints/DonationActions.php:110
 msgid "You don't have permission to delete Donations"
+msgstr ""
+
+#: src/Donations/Endpoints/DonationActions.php:129
+msgid "You don't have permission to change donation statuses"
 msgstr ""
 
 #: src/Donations/Endpoints/Endpoint.php:67
@@ -16419,12 +16619,17 @@ msgstr ""
 msgid "one-time"
 msgstr ""
 
-#: src/Donations/ValueObjects/DonationStatus.php:63
+#: src/Donations/ValueObjects/DonationStatus.php:68
 msgid "Preapproval"
 msgstr ""
 
-#: src/Donations/ValueObjects/DonationStatus.php:65
+#: src/Donations/ValueObjects/DonationStatus.php:70
 msgid "Renewal"
+msgstr ""
+
+#: src/Donations/ViewModels/DonationViewModel.php:108
+#: src/Donors/ViewModels/DonorViewModel.php:124
+msgid "anonymous"
 msgstr ""
 
 #: src/DonationSummary/resources/views/summary.php:21
@@ -16600,21 +16805,22 @@ msgstr ""
 msgid "No file with an upload URL was found"
 msgstr ""
 
-#: src/Donors/DonorStatisticsQuery.php:183
+#: src/Donors/DonorStatisticsQuery.php:189
 #: src/Donors/ValueObjects/DonorType.php:32
 msgid "No Donations"
 msgstr ""
 
-#: src/Donors/DonorStatisticsQuery.php:185
+#: src/Donors/DonorStatisticsQuery.php:191
 #: src/Donors/ValueObjects/DonorType.php:33
 msgid "Subscriber"
 msgstr ""
 
-#: src/Donors/DonorStatisticsQuery.php:187
+#: src/Donors/DonorStatisticsQuery.php:193
 msgid "Repeat"
 msgstr ""
 
-#: src/Donors/DonorStatisticsQuery.php:189
+#: src/Donors/DonorStatisticsQuery.php:195
+#: build/donationDetails.js:7
 msgid "One-time"
 msgstr ""
 
@@ -16936,6 +17142,7 @@ msgid "Mrs"
 msgstr ""
 
 #: src/FormBuilder/Actions/GenerateDefaultDonationFormBlockCollection.php:109
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderRegistrars.js:1
 msgid "First name"
@@ -16947,6 +17154,7 @@ msgid "John"
 msgstr ""
 
 #: src/FormBuilder/Actions/GenerateDefaultDonationFormBlockCollection.php:111
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderRegistrars.js:1
 msgid "Last name"
@@ -16973,74 +17181,74 @@ msgid_plural "<p>The following blocks were not found and are required for the fo
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:166
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:167
 msgid "The total amount raised for the form"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:172
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:173
 msgid "The total number of donations made for the form"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:177
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:178
 msgid "The total number of unique donors who have donated to the form"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:185
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:186
 msgid "Subscription Amount Raised"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:186
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:187
 msgid "The total amount raised for the form through subscriptions"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:191
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:192
 msgid "Number of Subscriptions"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:192
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:193
 msgid "The total number of subscriptions made for the form"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:196
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:197
 msgid "Number of Subscribers"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:197
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:198
 msgid "The total number of unique donors who have donated to the form through subscriptions"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:214
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:215
 msgid "The goal for this form will automatically adjust according to the campaign goal. Change campaign goal."
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:219
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:220
 msgid "Set the custom goal for this form"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:232
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:233
 msgid "All time"
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:233
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:234
 msgid "Displays the goal progress for a lifetime, starting from when this form was published."
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:238
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:239
 msgid "Displays the goal progress from the start date to the end date."
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:265
 #: src/FormBuilder/ViewModels/FormBuilderViewModel.php:266
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:267
 msgid "The first name supplied by the donor during their donation."
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:272
 #: src/FormBuilder/ViewModels/FormBuilderViewModel.php:273
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:274
 msgid "The last name supplied by the donor during their donation."
 msgstr ""
 
-#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:279
 #: src/FormBuilder/ViewModels/FormBuilderViewModel.php:280
+#: src/FormBuilder/ViewModels/FormBuilderViewModel.php:281
 msgid "The email supplied by the donor during their donation."
 msgstr ""
 
@@ -17186,6 +17394,7 @@ msgid "An unexpected error occurred while processing your donation.  Please try 
 msgstr ""
 
 #: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateDonationStatus.php:36
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/SubscriptionFirstDonationCompleted.php:56
 #: src/Framework/PaymentGateways/Webhooks/EventHandlers/SubscriptionRenewalDonationCreated.php:81
 #, php-format
 msgid "%s transaction ID: %s"
@@ -17227,35 +17436,47 @@ msgstr ""
 msgid "Donation Revoked."
 msgstr ""
 
-#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:52
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:53
 msgid "Subscription Completed."
 msgstr ""
 
-#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:55
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:56
 msgid "Subscription Expired."
 msgstr ""
 
-#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:58
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:59
 msgid "Subscription Active."
 msgstr ""
 
-#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:61
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:62
 msgid "Subscription Cancelled."
 msgstr ""
 
-#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:64
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:65
 msgid "Subscription Failing."
 msgstr ""
 
-#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:67
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:68
+msgid "Subscription Paused."
+msgstr ""
+
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:71
+msgid "Subscription Pending."
+msgstr ""
+
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/Actions/UpdateSubscriptionStatus.php:74
 msgid "Subscription Suspended."
 msgstr ""
 
-#: src/Framework/PaymentGateways/Webhooks/EventHandlers/SubscriptionFirstDonationCompleted.php:31
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/SubscriptionFirstDonationCompleted.php:45
 msgid "Subscription First Donation Completed."
 msgstr ""
 
-#: src/Framework/PaymentGateways/Webhooks/EventHandlers/SubscriptionFirstDonationCompleted.php:39
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/SubscriptionFirstDonationCompleted.php:51
+msgid "Subscription First Donation Updated."
+msgstr ""
+
+#: src/Framework/PaymentGateways/Webhooks/EventHandlers/SubscriptionFirstDonationCompleted.php:65
 msgid "Subscription Active After The First Donation Got Completed."
 msgstr ""
 
@@ -17301,7 +17522,7 @@ msgid "Progress"
 msgstr ""
 
 #: src/Framework/Receipts/Actions/GenerateConfirmationPageReceipt.php:284
-#: src/LegacySubscriptions/includes/give-subscription.php:1027
+#: src/LegacySubscriptions/includes/give-subscription.php:1031
 #: build/formBuilderRegistrars.js:1
 msgid "Ongoing"
 msgstr ""
@@ -17416,11 +17637,11 @@ msgstr ""
 msgid "Status changed from %s to %s"
 msgstr ""
 
-#: src/LegacySubscriptions/includes/give-subscription.php:797
+#: src/LegacySubscriptions/includes/give-subscription.php:801
 msgid "gateway"
 msgstr ""
 
-#: src/LegacySubscriptions/includes/give-subscription.php:801
+#: src/LegacySubscriptions/includes/give-subscription.php:805
 #, php-format
 msgid "Subscription #%1$d cancelled by %2$s"
 msgstr ""
@@ -17726,8 +17947,9 @@ msgstr ""
 msgid "Connect to Stripe"
 msgstr ""
 
-#: src/Onboarding/Setup/templates/index.html.php:112
-msgid "Stripe is one of the most popular payment gateways, and for good reason! Receive one-time and Recurring Donations (add-on) using many of the most popular payment methods."
+#: src/Onboarding/Setup/templates/index.html.php:113
+#, php-format
+msgid "Stripe is one of the most popular payment gateways, and for good reason! Receive one-time and Recurring Donations (add-on) using many of the most popular payment methods. Additional fees may apply for free users. Read our <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Stripe documentation</a> for more information."
 msgstr ""
 
 #: src/Onboarding/Setup/templates/index.html.php:143
@@ -17946,12 +18168,12 @@ msgid "PayPal Transaction Type"
 msgstr ""
 
 #: src/PaymentGateways/Gateways/PayPalStandard/PayPalStandard.php:218
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:228
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:243
 msgid "Nonprofits must verify their status to withdraw donations they receive via PayPal. PayPal users that are not verified nonprofits must demonstrate how their donations will be used, once they raise more than $10,000. By default, GiveWP transactions are sent to PayPal as donations. You may change the transaction type using this option if you feel you may not meet PayPal's donation requirements."
 msgstr ""
 
 #: src/PaymentGateways/Gateways/PayPalStandard/PayPalStandard.php:226
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:236
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:251
 msgid "Standard Transaction"
 msgstr ""
 
@@ -18114,6 +18336,10 @@ msgstr ""
 msgid "Charge succeeded in Stripe."
 msgstr ""
 
+#: src/PaymentGateways/Gateways/TestGateway/TestGateway.php:158
+msgid "Webhook Notification failed."
+msgstr ""
+
 #: src/PaymentGateways/Gateways/TestGateway/Views/LegacyFormFieldMarkup.php:14
 #: build/testGateway.js:1
 msgid "Test GiveWP with the Test Donation Gateway"
@@ -18153,7 +18379,7 @@ msgid "Account Status"
 msgstr ""
 
 #: src/PaymentGateways/PayPalCommerce/AdminSettingFields.php:93
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:167
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:168
 msgid "Account Country"
 msgstr ""
 
@@ -19223,58 +19449,66 @@ msgstr ""
 msgid "Transaction Successful. PayPal Transaction ID: %1$s    PayPal Order ID: %2$s"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:172
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:173
 msgid "Connect With Paypal"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:177
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:178
 msgid "Accept Venmo"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:180
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:181
 msgid "Displays a button allowing Donors to pay with Venmo (US-only). Donations still come into your PayPal account and are subject to normal PayPal transaction fees."
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:191
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:192
 msgid "Payment Field Type"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:193
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:194
 #, php-format
 msgid "\"Auto\" provides the most payment options to the donor as possible, based on your account. \"Smart Buttons Only\" shows only the payment buttons. There is no \"Hosted Only\" option at this time due to limitations with PayPal's hosted fields. Not sure what this means? %1$sRead here%2$s."
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:203
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:204
 #: build/adminBlocks.js:1
 msgid "Auto"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:204
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:205
 msgid "Smart Buttons Only"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:209
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:210
+msgid "Accept Credit Card (Smart Buttons Only)"
+msgstr ""
+
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:213
+msgid "Displays a button allowing Donors to pay with Credit Card. This option is only available if \"Smart Buttons Only\" is selected on Payment Field Type."
+msgstr ""
+
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:224
 msgid "PayPal Donations Gateway Settings Docs Link"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:212
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:227
 msgid "PayPal Donations Gateway Settings"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:227
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:242
 msgid "Transaction Type"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:253
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:268
 msgid "If enabled, required billing address fields are added to PayPal Donations Donation forms. These fields are required to process the transaction when enabled. Billing address details are added to both the donation and donor record in GiveWP."
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:324
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:329
 #, php-format
 msgid "PayPal Order has been declined.  Transaction status:: %s"
 msgstr ""
 
-#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:333
+#: src/PaymentGateways/PayPalCommerce/PayPalCommerce.php:338
 #, php-format
 msgid "PayPal Order has an error: %s"
 msgstr ""
@@ -19422,8 +19656,9 @@ msgstr ""
 msgid "Pro Version Active"
 msgstr ""
 
-#: src/PaymentGateways/Stripe/Admin/AccountManagerSettingField.php:158
-msgid "Connect to the Stripe payment gateway using this section. Multiple Stripe accounts can be connected simultaneously. All donation forms will use the \"Default Account\" unless configured otherwise. To specify a different Stripe account for a form, configure the settings within the \"Stripe Account\" tab on the individual form edit screen."
+#: src/PaymentGateways/Stripe/Admin/AccountManagerSettingField.php:159
+#, php-format
+msgid "Connect to the Stripe payment gateway using this section. Multiple Stripe accounts can be connected simultaneously. All donation forms will use the \"Default Account\" unless configured otherwise. To specify a different Stripe account for a form, configure the settings within the \"Stripe Account\" tab on the individual form edit screen. An additional 2%% fee is applied to donations for free users (removed with any premium product license). Read our <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Stripe documentation</a> for more information."
 msgstr ""
 
 #: src/PaymentGateways/Stripe/Admin/AccountManagerSettingField.php:214
@@ -19698,6 +19933,7 @@ msgid "Explore campaigns"
 msgstr ""
 
 #: src/Receipt/DonationReceipt.php:103
+#: build/donationDetails.js:7
 #: build/donationFormRegistrars.js:1
 msgid "Donation Details"
 msgstr ""
@@ -19858,15 +20094,15 @@ msgstr ""
 msgid "Every %d years"
 msgstr ""
 
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:55
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:63
 msgid "Expired"
 msgstr ""
 
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:61
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:69
 msgid "Suspended"
 msgstr ""
 
-#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:62
+#: src/Subscriptions/ValueObjects/SubscriptionStatus.php:70
 msgid "Paused"
 msgstr ""
 
@@ -20020,6 +20256,7 @@ msgstr ""
 #: build/assets/dist/js/admin-reports.js:1
 #: build/assets/dist/js/give-admin-event-tickets-details.js:1
 #: build/campaignDetails.js:10
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Overview"
 msgstr ""
@@ -21821,6 +22058,7 @@ msgid "Profile Information"
 msgstr ""
 
 #: build/assets/dist/js/donor-dashboards-app.js:1
+#: build/donationDetails.js:7
 msgid "Additional Info"
 msgstr ""
 
@@ -21870,6 +22108,7 @@ msgstr ""
 #: build/assets/dist/js/give-edit-v2form.js:1
 #: build/campaignDetails.js:10
 #: build/campaignListTable.js:4
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderApp.js:13
 msgid "Close dialog"
@@ -21883,6 +22122,7 @@ msgstr ""
 #: build/assets/dist/js/give-edit-v2form.js:1
 #: build/campaignDetails.js:10
 #: build/campaignListTable.js:4
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 #: build/formBuilderApp.js:13
 msgid "Close dialog icon"
@@ -22132,6 +22372,7 @@ msgstr ""
 #: build/campaignGridApp.js:1
 #: build/campaignGridBlock.js:1
 #: build/campaignListTable.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "No data"
 msgstr ""
@@ -22150,6 +22391,7 @@ msgstr ""
 #: build/campaignGridApp.js:1
 #: build/campaignGridBlock.js:1
 #: build/campaignListTable.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Error details"
 msgstr ""
@@ -22168,6 +22410,7 @@ msgstr ""
 #: build/campaignGridApp.js:1
 #: build/campaignGridBlock.js:1
 #: build/campaignListTable.js:1
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Additional context"
 msgstr ""
@@ -22303,6 +22546,36 @@ msgstr ""
 #: build/campaignDetails.js:10
 #: build/campaignListTable.js:4
 msgid "Bulk Actions"
+msgstr ""
+
+#: build/assets/dist/js/give-admin-donation-forms.js:4
+#: build/assets/dist/js/give-admin-donations.js:4
+#: build/assets/dist/js/give-admin-donors.js:4
+#: build/assets/dist/js/give-admin-event-tickets.js:4
+#: build/assets/dist/js/give-admin-subscriptions.js:4
+#: build/campaignDetails.js:10
+#: build/campaignListTable.js:4
+msgid "An error occurred while performing this action."
+msgstr ""
+
+#: build/assets/dist/js/give-admin-donation-forms.js:4
+#: build/assets/dist/js/give-admin-donations.js:4
+#: build/assets/dist/js/give-admin-donors.js:4
+#: build/assets/dist/js/give-admin-event-tickets.js:4
+#: build/assets/dist/js/give-admin-subscriptions.js:4
+#: build/campaignDetails.js:10
+#: build/campaignListTable.js:4
+msgid "You don't have permission to perform this action."
+msgstr ""
+
+#: build/assets/dist/js/give-admin-donation-forms.js:4
+#: build/assets/dist/js/give-admin-donations.js:4
+#: build/assets/dist/js/give-admin-donors.js:4
+#: build/assets/dist/js/give-admin-event-tickets.js:4
+#: build/assets/dist/js/give-admin-subscriptions.js:4
+#: build/campaignDetails.js:10
+#: build/campaignListTable.js:4
+msgid "Access denied. You don't have permission to perform this action."
 msgstr ""
 
 #: build/assets/dist/js/give-admin-donation-forms.js:4
@@ -22484,6 +22757,8 @@ msgstr ""
 
 #: build/assets/dist/js/give-admin-donation-forms.js:4
 #: build/campaignDetails.js:10
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
 msgid "Upgrade"
 msgstr ""
 
@@ -22528,7 +22803,17 @@ msgstr ""
 
 #: build/assets/dist/js/give-admin-donations.js:4
 #, js-format
-msgid "Are you sure you want to delete the following donation #%d?"
+msgid "Are you sure you want to move donation #%d to the trash? You can restore it later if needed."
+msgstr ""
+
+#: build/assets/dist/js/give-admin-donations.js:4
+#: build/donationDetails.js:7
+msgid "Move donation to trash"
+msgstr ""
+
+#: build/assets/dist/js/give-admin-donations.js:4
+#: build/donationDetails.js:7
+msgid "Trash Donation"
 msgstr ""
 
 #: build/assets/dist/js/give-admin-donations.js:4
@@ -22991,15 +23276,15 @@ msgid "Run Order"
 msgstr ""
 
 #: build/assets/dist/js/give-migrations-list-table-app.js:1
-msgid "Reverse Update"
-msgstr ""
-
-#: build/assets/dist/js/give-migrations-list-table-app.js:1
 msgid "Continue Update"
 msgstr ""
 
 #: build/assets/dist/js/give-migrations-list-table-app.js:1
 msgid "Re-run Update"
+msgstr ""
+
+#: build/assets/dist/js/give-migrations-list-table-app.js:1
+msgid "Reverse Update"
 msgstr ""
 
 #: build/assets/dist/js/give-migrations-list-table-app.js:1
@@ -23499,11 +23784,13 @@ msgid "Your campaign page and blocks will collect donations through this form by
 msgstr ""
 
 #: build/campaignDetails.js:10
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "An error occurred. The error message is:"
 msgstr ""
 
 #: build/campaignDetails.js:10
+#: build/donationDetails.js:7
 #: build/donorDetails.js:7
 msgid "Reload page"
 msgstr ""
@@ -24058,6 +24345,253 @@ msgstr ""
 msgid "Read documentation on what we changed"
 msgstr ""
 
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Saving changes"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Keep 100% of your fundraising revenue by providing donors with the option to cover the credit card processing fees"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Event ticket"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Fees recovered"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Campaign name"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Associated donor"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Recurring"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Donation summary"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Donation info"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "View details"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "View donation on gateway"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Fee Recovered"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Currency breakdown"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Donation ID not found."
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Resending"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Failed to resend receipt"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Receipt has been resent successfully"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Resend donation receipt to email"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Resend receipt"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Below is a detailed breakdown of this donation."
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Donation breakdown"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Billing information"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Receipt actions"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Private Note"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "This note will be seen by only admins"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Add note"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "You added a private note"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Private note deleted successfully"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Private note edited"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "No notes yet"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Show more"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Delete Note"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Delete note"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Phone number"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Donation details"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "This includes the donation information"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Enter amount"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Donation date and time"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Donor comment"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Enter company"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Phone"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Manage the donor connected to this donation"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Link the donation to the selected donor"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Billing details"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "This includes the billing name, email and address"
+msgstr ""
+
+#: build/donationDetails.js:7
+#, js-format
+msgid "Select a %s"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "Zip/Postal code"
+msgstr ""
+
+#: build/donationDetails.js:7
+#: build/donorDetails.js:7
+msgid "No custom fields added yet"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Custom form fields"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Manage the custom fields filled by the donor"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Records"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Refund completed successfully"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Refund"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Trash donation"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Refund Donation"
+msgstr ""
+
+#: build/donationDetails.js:7
+#, js-format
+msgid "Refund <strong>%s</strong> to <strong>%s</strong>"
+msgstr ""
+
+#: build/donationDetails.js:7
+msgid "Are you sure you want to move this donation to the trash? You can restore it later if needed."
+msgstr ""
+
 #: build/donationFormApp.js:1
 #: build/formBuilderApp.js:13
 msgid "An error occurred in the form.  Please notify the site administrator.  The error message is:"
@@ -24276,47 +24810,51 @@ msgid "The following error occurred when submitting the form:"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Saving changes"
+msgid "Recent Transactions"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Private Note"
+msgid "Shows the five recent transactions"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "This note will be seen by only admins"
+msgid "View All Transactions"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Add note"
+msgid "Donor Since"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "You added a private note"
+msgid "Last Contributed"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Private note deleted successfully"
+msgid "Never"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Private note edited"
+msgid "First Contribution"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "No notes yet"
+msgid "Preferred Method"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Show more"
+msgid "Additional information about the donor"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Delete Note"
+msgid "Highest donation"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Delete note"
+msgid "Contributions"
+msgstr ""
+
+#: build/donorDetails.js:7
+msgid "Shows the donor's contribution over time"
 msgstr ""
 
 #: build/donorDetails.js:7
@@ -24341,10 +24879,6 @@ msgstr ""
 
 #: build/donorDetails.js:7
 msgid "Zip/Postal code is required"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Zip/Postal code"
 msgstr ""
 
 #: build/donorDetails.js:7
@@ -24440,10 +24974,6 @@ msgstr ""
 
 #: build/donorDetails.js:7
 msgid "total"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "No custom fields added yet"
 msgstr ""
 
 #: build/donorDetails.js:7
@@ -24551,10 +25081,6 @@ msgid "Upload %s"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Phone number"
-msgstr ""
-
-#: build/donorDetails.js:7
 msgid "Personal Details"
 msgstr ""
 
@@ -24571,59 +25097,7 @@ msgid "Title prefix"
 msgstr ""
 
 #: build/donorDetails.js:7
-msgid "Phone"
-msgstr ""
-
-#: build/donorDetails.js:7
 msgid "Company name"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Donor Since"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Last Contributed"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Never"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "First Contribution"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Preferred Method"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Highest donation"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Contributions"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Shows the donor's contribution over time"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Recent Transactions"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Shows the five recent transactions"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "View All Transactions"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Additional information about the donor"
 msgstr ""
 
 #: build/donorDetails.js:7
@@ -24648,10 +25122,6 @@ msgstr ""
 
 #: build/donorDetails.js:7
 msgid "Recaptured"
-msgstr ""
-
-#: build/donorDetails.js:7
-msgid "Recurring"
 msgstr ""
 
 #: build/donorDetails.js:7

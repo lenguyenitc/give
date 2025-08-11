@@ -134,6 +134,7 @@ class PayPalCommerce extends PaymentGateway
     }
 
     /**
+     * @since 4.5.0 Add Accept Credit Card (Smart Buttons Only) setting.
      * @since 3.0.0 Conditionally add "Transaction Type" setting.
      * @since 2.33.0 Register new payment field type setting.
      * @since 2.27.3 Enable Venmo payment method by default.
@@ -206,6 +207,20 @@ class PayPalCommerce extends PaymentGateway
                 'default' => 'auto',
             ],
             [
+                'name' => esc_html__('Accept Credit Card (Smart Buttons Only)', 'give'),
+                'id' => 'paypal_commerce_accept_credit_card',
+                'type' => 'radio_inline',
+                'desc' => esc_html__(
+                    'Displays a button allowing Donors to pay with Credit Card. This option is only available if "Smart Buttons Only" is selected on Payment Field Type.',
+                    'give'
+                ),
+                'default' => 'enabled',
+                'options' => [
+                    'enabled' => esc_html__('Enabled', 'give'),
+                    'disabled' => esc_html__('Disabled', 'give'),
+                ],
+            ],
+            [
                 'name' => esc_html__('PayPal Donations Gateway Settings Docs Link', 'give'),
                 'id' => 'paypal_commerce_gateway_settings_docs_link',
                 'url' => esc_url('http://docs.givewp.com/paypal-donations'),
@@ -270,16 +285,6 @@ class PayPalCommerce extends PaymentGateway
          * @since 2.9.6
          */
         return apply_filters('give_get_settings_paypal_commerce', $settings);
-    }
-
-    /**
-     * @since 2.20.0
-     * @inerhitDoc
-     * @throws Exception
-     */
-    public function refundDonation(Donation $donation)
-    {
-        throw new Exception('Method has not been implemented yet. Please use the legacy method in the meantime.');
     }
 
     /**

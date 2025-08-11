@@ -7,7 +7,7 @@
  * @license     https://opensource.org/licenses/gpl-license GNU Public License
  * @since       1.0
  */
-use Give\Framework\PaymentGateways\Log\PaymentGatewayLog;
+
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -493,14 +493,7 @@ class Give_Subscription {
 	 * @return bool
 	 */
 	public function add_payment( $args = array() ) {
-		PaymentGatewayLog::error(
-			"Give_Subscription::add_payment called",
-			[
-				'subscription_id' => $this->id,
-				'args' => $args,
-				'method' => 'Give_Subscription::add_payment'
-			]
-		);
+
 		$args = wp_parse_args( $args, array(
 			'amount'         => '',
 			'transaction_id' => '',
@@ -510,14 +503,6 @@ class Give_Subscription {
 
 		// Check if the payment exists.
 		if ( $this->payment_exists( $args['transaction_id'] ) ) {
-			PaymentGatewayLog::error(
-				"Give_Subscription::add_payment - payment exists",
-				[
-					'subscription_id' => $this->id,
-					'transaction_id' => $args['transaction_id'],
-					'method' => 'Give_Subscription::add_payment'
-				]
-			);
 			return false;
 		}
 
@@ -604,16 +589,7 @@ class Give_Subscription {
 		// Add give recurring subscription notification
 		do_action( 'give_recurring_add_subscription_payment', $payment, $this );
 		do_action( 'give_recurring_record_payment', $payment, $this->parent_payment_id, $args['amount'], $args['transaction_id'] );
-		PaymentGatewayLog::error(
-			"Give_Subscription::add_payment - payment created",
-			[
-				'subscription_id' => $this->id,
-				'payment_id' => $payment->ID,
-				'transaction_id' => $args['transaction_id'],
-				'amount' => $args['amount'],
-				'method' => 'Give_Subscription::add_payment'
-			]
-		);
+
 		return true;
 	}
 
@@ -680,7 +656,11 @@ class Give_Subscription {
 		}
 
 		$last_day   = cal_days_in_month( CAL_GREGORIAN, date( 'n', $base_date ), date( 'Y', $base_date ) );
-		$expiration = date( 'Y-m-d H:i:s', strtotime( '+1 ' . $this->period . ' 23:59:59', $base_date ) );
+		if ( $this->period == "quarter" ) {
+				$expiration = date( 'Y-m-d H:i:s', strtotime( '+3 months 23:59:59', $base_date ) );
+		} else {
+				$expiration = date( 'Y-m-d H:i:s', strtotime( '+1 ' . $this->period . ' 23:59:59', $base_date ) );
+		}
 
 		if ( date( 'j', $base_date ) == $last_day && 'day' != $this->period ) {
 			$expiration = date( 'Y-m-d H:i:s', strtotime( $expiration . ' +2 days' ) );
